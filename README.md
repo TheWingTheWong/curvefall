@@ -1,5 +1,7 @@
 # curvefall
 
+[![Launch video](assets/launch.png)](assets/launch.mp4)
+
 **On 15 March 2027 Chrome stops trusting certificate authorities whose keys are ECDSA P-256.
 Google announced it on 3 December and gave no numbers. I scanned the Tranco top 100,000 the way
 Chrome connects and built every certificate path Chrome could build. Today 29.6% of the
