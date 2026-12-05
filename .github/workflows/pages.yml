@@ -41,6 +41,8 @@ jobs:
         run: sh scripts/fetch_data.sh
       - name: Scan top 10k
         if: steps.live.outputs.run == 'yes'
+        env:
+          CURVEFALL_STRICT: "1"
         run: uv run curvefall scan --top 10000 --out data/tracker --concurrency 64
       - name: AIA and report
         if: steps.live.outputs.run == 'yes'

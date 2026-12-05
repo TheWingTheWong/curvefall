@@ -77,7 +77,7 @@ Key exchange: 65.8% of valid handshakes negotiated the hybrid X25519MLKEM768 whe
 What the numbers say:
 
 - **It is mostly one intermediate.** WE1 is the Google Trust Services ECDSA intermediate, and in
-  this census it is what Cloudflare's edge serves to Chrome: 23,113 affected sites hang off
+  this census it is what Cloudflare's edge serves to Chrome: 23,412 affected sites hang off
   it, most of them on Cloudflare IPs. If the sites that get certificates from WE1 were moved to a
   non-P-256 issuer (GTS also runs RSA intermediates WR1 to WR4), 96.0% of the
   problem would go away without any site operator doing anything.
@@ -105,7 +105,7 @@ uv run pytest -q                                 # 117 tests, ~10 s, no network
 uv run curvefall check github.com example.com    # live verdicts, exit 2 if affected
 ```
 
-Reproduce the census (about 45 minutes on a home connection, ~1 GB of raw data in `data/`):
+Reproduce the census (about 75 minutes on a home connection, ~1 GB of raw data in `data/`):
 
 ```sh
 sh scripts/fetch_data.sh                         # Tranco list, CCADB intermediates

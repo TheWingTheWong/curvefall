@@ -165,6 +165,9 @@ async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: in
     # Local failures ("other": EINVAL, fd trouble) say nothing about the site: redo them.
     todo = [(r, d) for r, d in domains if d not in done or done[d].get("error") == "other"]
     ctx, alt_ctxs, notes = make_contexts()
+    import os
+    if os.environ.get("CURVEFALL_STRICT") and notes:
+        raise SystemExit(f"ClientHello is not Chrome-shaped on this Python/OpenSSL: {notes}")
     meta = {"started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "openssl": ssl.OPENSSL_VERSION, "python": sys.version.split()[0], "notes": notes,
             "domains": len(domains), "todo": len(todo), "concurrency": concurrency, "timeout": timeout}
