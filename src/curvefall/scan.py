@@ -159,9 +159,11 @@ async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: in
     # dozens of handshakes in flight DNS would queue and eat the handshake timeout.
     import concurrent.futures as cf
     asyncio.get_running_loop().set_default_executor(cf.ThreadPoolExecutor(max_workers=concurrency * 2))
+    raise_fd_limit()
     store = Store(outdir)
     done = store.records()
-    todo = [(r, d) for r, d in domains if d not in done]
+    # Local failures ("other": EINVAL, fd trouble) say nothing about the site: redo them.
+    todo = [(r, d) for r, d in domains if d not in done or done[d].get("error") == "other"]
     ctx, alt_ctxs, notes = make_contexts()
     meta = {"started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "openssl": ssl.OPENSSL_VERSION, "python": sys.version.split()[0], "notes": notes,
@@ -173,10 +175,18 @@ async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: in
         sem = asyncio.Semaphore(conc)
         n, t0 = 0, time.monotonic()
 
+        streak = 0
+
         async def one(rank, dom):
-            nonlocal n
+            nonlocal n, streak
             async with sem:
                 rec = await probe_domain(rank, dom, ctx, alt_ctxs, store, timeout)
+            # Circuit breaker: a long run of local errors means the scanner, not the
+            # internet, is broken. Stop instead of writing garbage.
+            streak = streak + 1 if rec.get("error") == "other" else 0
+            if streak > 200:
+                store.flush()
+                raise SystemExit(f"aborting: 200 consecutive local errors, last: {rec.get('detail')}")
             store.write(rec)
             n += 1
             if n % 500 == 0:
@@ -194,6 +204,18 @@ async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: in
     if retry:
         await sweep(retry, retry_concurrency, "retry")
     return store
+
+
+def raise_fd_limit(want: int = 8192) -> None:
+    """macOS starts processes with 256 file descriptors; a hot scan needs more."""
+    try:
+        import resource
+        soft, hard = resource.getrlimit(resource.RLIMIT_NOFILE)
+        target = min(want, hard) if hard != resource.RLIM_INFINITY else want
+        if soft < target:
+            resource.setrlimit(resource.RLIMIT_NOFILE, (target, hard))
+    except (ImportError, ValueError, OSError):
+        pass
 
 
 def load_certs(outdir: Path) -> dict[str, bytes]:

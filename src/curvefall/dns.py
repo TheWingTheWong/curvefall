@@ -57,29 +57,66 @@ def parse_response(buf: bytes, qid: int) -> tuple[int, list[str]]:
     return rcode, addrs
 
 
-class _Proto(asyncio.DatagramProtocol):
+class _Shared(asyncio.DatagramProtocol):
+    """One UDP socket for every query; answers are matched to waiters by query id.
+
+    A socket per query looked simpler but under load macOS occasionally fails a
+    sendto() with EINVAL, and the half-closed transport then poisons the event
+    loop ("file descriptor is used by transport") for every later query.
+    """
+
     def __init__(self):
-        self.fut = asyncio.get_running_loop().create_future()
+        self.transport: asyncio.DatagramTransport | None = None
+        self.waiting: dict[tuple[str, int], asyncio.Future] = {}
+
+    def connection_made(self, transport):
+        self.transport = transport
 
     def datagram_received(self, data, addr):
-        if not self.fut.done():
-            self.fut.set_result(data)
+        if len(data) >= 2:
+            fut = self.waiting.get((addr[0], int.from_bytes(data[:2], "big")))
+            if fut is not None and not fut.done():
+                fut.set_result(data)
 
-    def error_received(self, exc):
-        if not self.fut.done():
-            self.fut.set_exception(exc)
+    def error_received(self, exc):  # ICMP errors etc.: the waiter just times out
+        pass
+
+    def connection_lost(self, exc):
+        self.transport = None
+
+
+_shared: dict[int, _Shared] = {}
+
+
+async def _endpoint() -> _Shared:
+    loop = asyncio.get_running_loop()
+    proto = _shared.get(id(loop))
+    if proto is None or proto.transport is None or proto.transport.is_closing():
+        _, proto = await loop.create_datagram_endpoint(_Shared, local_addr=("0.0.0.0", 0))
+        _shared[id(loop)] = proto
+    return proto
 
 
 async def query_a(name: str, server: str, timeout: float) -> tuple[int, list[str]]:
+    proto = await _endpoint()
     loop = asyncio.get_running_loop()
-    qid = random.getrandbits(16)
-    transport, proto = await loop.create_datagram_endpoint(_Proto, remote_addr=(server, 53))
+    for _ in range(8):
+        qid = random.getrandbits(16)
+        if (server, qid) not in proto.waiting:
+            break
+    key = (server, qid)
+    fut = loop.create_future()
+    proto.waiting[key] = fut
     try:
-        transport.sendto(build_query(name, qid))
-        data = await asyncio.wait_for(proto.fut, timeout)
+        try:
+            proto.transport.sendto(build_query(name, qid), (server, 53))
+        except OSError:
+            proto.transport.close()  # a fresh socket next time
+            raise
+        data = await asyncio.wait_for(fut, timeout)
         return parse_response(data, qid)
     finally:
-        transport.close()
+        proto.waiting.pop(key, None)
 
 
 async def resolve_a(name: str, timeout: float = 2.0, attempts: int = 3) -> str:
@@ -99,6 +136,6 @@ async def resolve_a(name: str, timeout: float = 2.0, attempts: int = 3) -> str:
                 return addrs[0]
             raise DnsError("no A record")
         last = DnsError(f"rcode {rcode}")
-    if isinstance(last, DnsError):
-        raise last
+    if isinstance(last, (DnsError, OSError)) and not isinstance(last, TimeoutError):
+        raise last  # OSError = local send failure, classified "other" and retried
     raise TimeoutError(f"no DNS answer for {name}")
