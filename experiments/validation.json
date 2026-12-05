@@ -6,8 +6,8 @@
  "tally": {
   "a_agree": 1000,
   "b_agree": 1000,
-  "b_agree_safe": 698,
-  "b_agree_affected": 302
+  "b_agree_affected": 303,
+  "b_agree_safe": 697
  },
  "disagreements": []
 }

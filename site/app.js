@@ -85,7 +85,7 @@ async function main() {
   const top = cas[0];
   const cf = s.cloudflare || {};
   $("#heroBounds").innerHTML = `<b>${pct(top.sites, s.x)}%</b> of them hang off one intermediate, ${esc(top.org)} <b>${esc(top.cn)}</b>; <b>${pct(cf.x || 0, s.x)}%</b> are served from Cloudflare's network. ${pct(s.dual, s.x)}% already hold a non-P-256 certificate they could serve instead. ` +
-    (s.lower === s.upper ? `The bounds coincide: no site has an alternative path, served or anywhere in CCADB.` : `Bounds: ${pct(s.lower, s.valid)}% to ${pct(s.upper, s.valid)}%.`);
+    (s.culprit_is_issuer === s.x ? `On every one of them the CA that signed the site's own certificate holds the P-256 key, so no alternative path can help; only a new certificate can.` : `Bounds: ${pct(s.lower, s.valid)}% to ${pct(s.upper, s.valid)}%.`);
   const days = Math.ceil((new Date("2027-03-15T00:00:00Z") - Date.now()) / 864e5);
   $("#days").textContent = Math.max(0, days);
   if (new URLSearchParams(location.search).has("still")) $(".countdown").hidden = true;  // for screenshots

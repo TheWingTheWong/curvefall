@@ -6,9 +6,9 @@
   "kind": "p256",
   "owner": "Google Trust Services LLC",
   "is_root": false,
-  "sites": 23113,
-  "lower": 23113,
-  "dual": 14630,
+  "sites": 23412,
+  "lower": 23412,
+  "dual": 14966,
   "top": [
    "cloudflare.com",
    "centinel-analytica.com",
@@ -21,9 +21,9 @@
   ],
   "best_rank": 2,
   "alternatives": [
+   "WR3",
    "WR1",
    "WR2",
-   "WR3",
    "WR4"
   ],
   "alternative_scope": "same organization"
@@ -35,9 +35,9 @@
   "kind": "p256",
   "owner": "Google Trust Services LLC",
   "is_root": false,
-  "sites": 353,
-  "lower": 353,
-  "dual": 320,
+  "sites": 358,
+  "lower": 358,
+  "dual": 330,
   "top": [
    "google.com",
    "gstatic.com",
@@ -50,9 +50,9 @@
   ],
   "best_rank": 1,
   "alternatives": [
+   "WR3",
    "WR1",
    "WR2",
-   "WR3",
    "WR4"
   ],
   "alternative_scope": "same organization"
@@ -64,9 +64,9 @@
   "kind": "p256",
   "owner": "Sectigo",
   "is_root": false,
-  "sites": 191,
-  "lower": 191,
-  "dual": 20,
+  "sites": 187,
+  "lower": 187,
+  "dual": 19,
   "top": [
    "2gis.com",
    "check24.de",
@@ -79,9 +79,7 @@
   ],
   "best_rank": 834,
   "alternatives": [
-   "ZeroSSL RSA DV SSL CA 2",
-   "ZeroSSL RSA EV SSL CA 2",
-   "ZeroSSL RSA OV SSL CA 2"
+   "ZeroSSL RSA DV SSL CA 2"
   ],
   "alternative_scope": "same organization"
  },
@@ -92,27 +90,26 @@
   "kind": "p256",
   "owner": "SSL.com",
   "is_root": false,
-  "sites": 90,
-  "lower": 90,
-  "dual": 86,
+  "sites": 91,
+  "lower": 91,
+  "dual": 89,
   "top": [
    "example.com",
-   "bugsnag.com",
    "visa.cn",
    "statcounter.com",
    "3bmeteo.com",
    "example.org",
    "visa.com",
-   "zstaticcdn.com"
+   "zstaticcdn.com",
+   "seagate.com"
   ],
   "best_rank": 184,
   "alternatives": [
-   "3CX TLS Issuing RSA CA 2",
-   "AnsonNet TLS Issuing RSA CA 2",
-   "Cloudflare TLS Issuing RSA CA 2",
-   "Cloudflare TLS Issuing RSA CA 3",
-   "Cloudflare TLS Issuing RSA CA 4",
-   "Crowdstrike, Inc. OV TLS Issuing ECC CA 1"
+   "SSL.com TLS Issuing RSA CA R1",
+   "SSL.com TLS Issuing ECC CA R2",
+   "SSL.com RSA SSL subCA",
+   "SSL.com EV TLS Issuing RSA CA R1",
+   "SSL.com OV TLS Issuing RSA CA 1"
   ],
   "alternative_scope": "same organization"
  },
@@ -123,9 +120,9 @@
   "kind": "p256",
   "owner": "Sectigo",
   "is_root": false,
-  "sites": 73,
-  "lower": 73,
-  "dual": 4,
+  "sites": 75,
+  "lower": 75,
+  "dual": 5,
   "top": [
    "github.com",
    "idnes.cz",
@@ -133,17 +130,17 @@
    "dnsimple.com",
    "habr.com",
    "ravelry.com",
-   "rtb-oveeo.com",
-   "qustodio.com"
+   "rmf24.pl",
+   "rtb-oveeo.com"
   ],
   "best_rank": 33,
   "alternatives": [
-   "Sectigo CN Public Server Authentication CA DV R31",
-   "Sectigo CN Public Server Authentication CA EV R31",
-   "Sectigo CN Public Server Authentication CA OV R31",
-   "Sectigo Partners - Server Authentication - ECC",
-   "Sectigo Partners - Server Authentication - RSA",
-   "Sectigo Public Server Authentication CA DV E29"
+   "Sectigo Public Server Authentication CA DV R36",
+   "Sectigo Public Server Authentication CA OV R36",
+   "Sectigo Public Server Authentication CA EV R36",
+   "Sectigo Public Server Authentication CA OV R40",
+   "Sectigo RSA Domain Validation Secure Server CA",
+   "Sectigo RSA Organization Validation Secure Server CA"
   ],
   "alternative_scope": "same organization"
  },
@@ -154,27 +151,27 @@
   "kind": "p256",
   "owner": "Sectigo",
   "is_root": false,
-  "sites": 73,
-  "lower": 73,
-  "dual": 10,
+  "sites": 74,
+  "lower": 74,
+  "dual": 12,
   "top": [
    "trendmicro.com",
    "lowes.com",
    "threema.ch",
    "starbucks.com",
+   "libsyn.com",
    "arbeitsagentur.de",
-   "redbull.com",
-   "glance-cdn.com",
-   "fnac.com"
+   "avg.com",
+   "redbull.com"
   ],
   "best_rank": 470,
   "alternatives": [
-   "Sectigo CN Public Server Authentication CA DV R31",
-   "Sectigo CN Public Server Authentication CA EV R31",
-   "Sectigo CN Public Server Authentication CA OV R31",
-   "Sectigo Partners - Server Authentication - ECC",
-   "Sectigo Partners - Server Authentication - RSA",
-   "Sectigo Public Server Authentication CA DV E29"
+   "Sectigo Public Server Authentication CA DV R36",
+   "Sectigo Public Server Authentication CA OV R36",
+   "Sectigo Public Server Authentication CA EV R36",
+   "Sectigo Public Server Authentication CA OV R40",
+   "Sectigo RSA Domain Validation Secure Server CA",
+   "Sectigo RSA Organization Validation Secure Server CA"
   ],
   "alternative_scope": "same organization"
  },
@@ -200,12 +197,12 @@
   ],
   "best_rank": 828,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -231,12 +228,12 @@
   ],
   "best_rank": 1027,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -247,8 +244,8 @@
   "kind": "p256",
   "owner": "Sectigo",
   "is_root": false,
-  "sites": 12,
-  "lower": 12,
+  "sites": 13,
+  "lower": 13,
   "dual": 2,
   "top": [
    "namecheap.com",
@@ -262,12 +259,12 @@
   ],
   "best_rank": 221,
   "alternatives": [
-   "Sectigo CN Public Server Authentication CA DV R31",
-   "Sectigo CN Public Server Authentication CA EV R31",
-   "Sectigo CN Public Server Authentication CA OV R31",
-   "Sectigo Partners - Server Authentication - ECC",
-   "Sectigo Partners - Server Authentication - RSA",
-   "Sectigo Public Server Authentication CA DV E29"
+   "Sectigo Public Server Authentication CA DV R36",
+   "Sectigo Public Server Authentication CA OV R36",
+   "Sectigo Public Server Authentication CA EV R36",
+   "Sectigo Public Server Authentication CA OV R40",
+   "Sectigo RSA Domain Validation Secure Server CA",
+   "Sectigo RSA Organization Validation Secure Server CA"
   ],
   "alternative_scope": "same organization"
  },
@@ -278,27 +275,26 @@
   "kind": "p256",
   "owner": "SSL.com",
   "is_root": false,
-  "sites": 12,
-  "lower": 12,
+  "sites": 11,
+  "lower": 11,
   "dual": 11,
   "top": [
    "spotv24.com",
    "gol-da-sorte.com",
    "seti.org",
-   "imem.me",
    "surfer.ai",
    "ijf.org",
    "learner.org",
-   "sehuatang.net"
+   "sehuatang.net",
+   "titelive.com"
   ],
   "best_rank": 10037,
   "alternatives": [
-   "3CX TLS Issuing RSA CA 2",
-   "AnsonNet TLS Issuing RSA CA 2",
-   "Cloudflare TLS Issuing RSA CA 2",
-   "Cloudflare TLS Issuing RSA CA 3",
-   "Cloudflare TLS Issuing RSA CA 4",
-   "Crowdstrike, Inc. OV TLS Issuing ECC CA 1"
+   "SSL.com TLS Issuing RSA CA R1",
+   "SSL.com TLS Issuing ECC CA R2",
+   "SSL.com RSA SSL subCA",
+   "SSL.com EV TLS Issuing RSA CA R1",
+   "SSL.com OV TLS Issuing RSA CA 1"
   ],
   "alternative_scope": "same organization"
  },
@@ -324,10 +320,8 @@
   ],
   "best_rank": 57,
   "alternatives": [
-   "Apple Public EV Server RSA CA 1 - G1",
-   "Apple Public EV Server RSA CA 4 - G1",
    "Apple Public Server RSA CA 1 - G1",
-   "Apple Public Server RSA CA 11 - G1"
+   "Apple Public EV Server RSA CA 1 - G1"
   ],
   "alternative_scope": "same organization"
  },
@@ -340,7 +334,7 @@
   "is_root": false,
   "sites": 7,
   "lower": 7,
-  "dual": 1,
+  "dual": 2,
   "top": [
    "bitbucket.org",
    "helpshift.com",
@@ -352,12 +346,12 @@
   ],
   "best_rank": 2096,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -403,12 +397,12 @@
   ],
   "best_rank": 21024,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -431,12 +425,34 @@
   ],
   "best_rank": 61392,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "e-Szigno OV TLS CA 2026",
+  "org": "Microsec Ltd.",
+  "spki": "f07a28a8321be9d7988af688ae33276d2566e4f9cacece0cba6f5c0f5fb636dc",
+  "kind": "p256",
+  "owner": "Microsec Ltd.",
+  "is_root": false,
+  "sites": 4,
+  "lower": 4,
+  "dual": 0,
+  "top": [
+   "ceginformacio.hu",
+   "ksh.hu",
+   "vegas.hu",
+   "dijnet.hu"
+  ],
+  "best_rank": 61063,
+  "alternatives": [
+   "e-Szigno SSL CA 2014"
   ],
   "alternative_scope": "same organization"
  },
@@ -457,12 +473,12 @@
   ],
   "best_rank": 1143,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -483,8 +499,6 @@
   ],
   "best_rank": 5173,
   "alternatives": [
-   "InCommon RSA IGTF Server CA 2",
-   "InCommon RSA IGTF Server CA 3",
    "InCommon RSA Server CA 2"
   ],
   "alternative_scope": "same organization"
@@ -506,38 +520,12 @@
   ],
   "best_rank": 23337,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
-  ],
-  "alternative_scope": "same organization"
- },
- {
-  "cn": "e-Szigno OV TLS CA 2026",
-  "org": "Microsec Ltd.",
-  "spki": "f07a28a8321be9d7988af688ae33276d2566e4f9cacece0cba6f5c0f5fb636dc",
-  "kind": "p256",
-  "owner": "Microsec Ltd.",
-  "is_root": false,
-  "sites": 3,
-  "lower": 3,
-  "dual": 0,
-  "top": [
-   "ksh.hu",
-   "vegas.hu",
-   "dijnet.hu"
-  ],
-  "best_rank": 67830,
-  "alternatives": [
-   "Advanced Class 2 e-Szigno CA 2009",
-   "Advanced Class 3 e-Szigno CA 2009",
-   "Advanced Code Signing Class2 e-Szigno CA 2016",
-   "Advanced Code Signing Class3 e-Szigno CA 2016",
-   "Advanced Pseudonymous e-Szigno CA 2009",
-   "Advanced eIDAS Class2 e-Szigno CA 2016"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -557,10 +545,33 @@
   ],
   "best_rank": 12,
   "alternatives": [
-   "Apple Public EV Server RSA CA 1 - G1",
-   "Apple Public EV Server RSA CA 4 - G1",
    "Apple Public Server RSA CA 1 - G1",
-   "Apple Public Server RSA CA 11 - G1"
+   "Apple Public EV Server RSA CA 1 - G1"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Sectigo Public Server Authentication CA OV E40",
+  "org": "Sectigo Limited",
+  "spki": "eedcf6eb72ec9f3c8bc9a018252fa44d596a463e1781b00864dfb8650a92226e",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 0,
+  "top": [
+   "easyjet.com",
+   "bawag.at"
+  ],
+  "best_rank": 4301,
+  "alternatives": [
+   "Sectigo Public Server Authentication CA DV R36",
+   "Sectigo Public Server Authentication CA OV R36",
+   "Sectigo Public Server Authentication CA EV R36",
+   "Sectigo Public Server Authentication CA OV R40",
+   "Sectigo RSA Domain Validation Secure Server CA",
+   "Sectigo RSA Organization Validation Secure Server CA"
   ],
   "alternative_scope": "same organization"
  },
@@ -580,12 +591,7 @@
   ],
   "best_rank": 10662,
   "alternatives": [
-   "Alpiro RSA DV SSL CA 2",
-   "Alpiro RSA EV SSL CA 2",
-   "Alpiro RSA OV SSL CA 2",
-   "AlpiroSSL ECC DV CA",
-   "AlpiroSSL ECC EV CA",
-   "AlpiroSSL ECC OV CA"
+   "Alpiro RSA DV SSL CA 2"
   ],
   "alternative_scope": "same organization"
  },
@@ -605,12 +611,12 @@
   ],
   "best_rank": 11884,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -630,12 +636,12 @@
   ],
   "best_rank": 38380,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -655,12 +661,7 @@
   ],
   "best_rank": 47160,
   "alternatives": [
-   "Advanced Class 2 e-Szigno CA 2009",
-   "Advanced Class 3 e-Szigno CA 2009",
-   "Advanced Code Signing Class2 e-Szigno CA 2016",
-   "Advanced Code Signing Class3 e-Szigno CA 2016",
-   "Advanced Pseudonymous e-Szigno CA 2009",
-   "Advanced eIDAS Class2 e-Szigno CA 2016"
+   "e-Szigno SSL CA 2014"
   ],
   "alternative_scope": "same organization"
  },
@@ -681,32 +682,7 @@
   "best_rank": 87455,
   "alternatives": [
    "SSL2BUY EMEA RSA Domain Validation Secure Server CA",
-   "SSL2BUY EMEA RSA Extended Validation Secure Server CA",
    "SSL2BUY EMEA RSA Organization Validation Secure Server CA"
-  ],
-  "alternative_scope": "same organization"
- },
- {
-  "cn": "Sectigo Public Server Authentication CA OV E40",
-  "org": "Sectigo Limited",
-  "spki": "eedcf6eb72ec9f3c8bc9a018252fa44d596a463e1781b00864dfb8650a92226e",
-  "kind": "p256",
-  "owner": "Sectigo",
-  "is_root": false,
-  "sites": 1,
-  "lower": 1,
-  "dual": 0,
-  "top": [
-   "easyjet.com"
-  ],
-  "best_rank": 4301,
-  "alternatives": [
-   "Sectigo CN Public Server Authentication CA DV R31",
-   "Sectigo CN Public Server Authentication CA EV R31",
-   "Sectigo CN Public Server Authentication CA OV R31",
-   "Sectigo Partners - Server Authentication - ECC",
-   "Sectigo Partners - Server Authentication - RSA",
-   "Sectigo Public Server Authentication CA DV E29"
   ],
   "alternative_scope": "same organization"
  },
@@ -725,12 +701,12 @@
   ],
   "best_rank": 17237,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -749,12 +725,8 @@
   ],
   "best_rank": 19242,
   "alternatives": [
-   "GoGetSSL RSA DV CA",
    "GoGetSSL RSA DV SSL CA 2",
-   "GoGetSSL RSA EV CA",
-   "GoGetSSL RSA EV SSL CA 2",
-   "GoGetSSL RSA OV CA",
-   "GoGetSSL RSA OV SSL CA 2"
+   "GoGetSSL RSA DV CA"
   ],
   "alternative_scope": "same organization"
  },
@@ -773,12 +745,12 @@
   ],
   "best_rank": 20472,
   "alternatives": [
-   "Amazon ECDSA 384 M01",
-   "Amazon ECDSA 384 M02",
-   "Amazon ECDSA 384 M03",
-   "Amazon ECDSA 384 M04",
-   "Amazon ECDSA 384 M05",
-   "Amazon ECDSA 384 M06"
+   "Amazon RSA 2048 M04",
+   "Amazon RSA 2048 M01",
+   "Amazon RSA 2048 S22",
+   "Amazon RSA 2048 S21",
+   "Amazon RSA 2048 S23",
+   "Amazon RSA 2048 S25"
   ],
   "alternative_scope": "same organization"
  },
@@ -797,9 +769,9 @@
   ],
   "best_rank": 30257,
   "alternatives": [
+   "Corporation Service Company RSA OV SSL CA 2",
    "Corporation Service Company RSA DV SSL CA 2",
    "Corporation Service Company RSA OV SSL CA",
-   "Corporation Service Company RSA OV SSL CA 2",
    "Trusted Secure Certificate Authority DV"
   ],
   "alternative_scope": "same organization"
@@ -819,12 +791,8 @@
   ],
   "best_rank": 31230,
   "alternatives": [
-   "sslTrus GCC E5 OV TLS CA 2024",
-   "sslTrus GCC R6 DV TLS CA 2024",
-   "sslTrus GCC R6 EV TLS CA 2024",
-   "sslTrus GCC R6 OV TLS CA 2024",
    "sslTrus RSA DV SSL CA 2",
-   "sslTrus RSA EV SSL CA 2"
+   "sslTrus RSA OV SSL CA 2"
   ],
   "alternative_scope": "same organization"
  },
@@ -843,12 +811,12 @@
   ],
   "best_rank": 47628,
   "alternatives": [
-   "Sectigo CN Public Server Authentication CA DV R31",
-   "Sectigo CN Public Server Authentication CA EV R31",
-   "Sectigo CN Public Server Authentication CA OV R31",
-   "Sectigo Partners - Server Authentication - ECC",
-   "Sectigo Partners - Server Authentication - RSA",
-   "Sectigo Public Server Authentication CA DV E29"
+   "Sectigo Public Server Authentication CA DV R36",
+   "Sectigo Public Server Authentication CA OV R36",
+   "Sectigo Public Server Authentication CA EV R36",
+   "Sectigo Public Server Authentication CA OV R40",
+   "Sectigo RSA Domain Validation Secure Server CA",
+   "Sectigo RSA Organization Validation Secure Server CA"
   ],
   "alternative_scope": "same organization"
  },
@@ -868,8 +836,8 @@
   "best_rank": 59697,
   "alternatives": [
    "FujiSSL RSA Domain Validation Secure Server CA 2",
-   "FujiSSL RSA Extended Validation Secure Server CA 2",
-   "FujiSSL RSA Organization Validation Secure Server CA 2"
+   "FujiSSL RSA Organization Validation Secure Server CA 2",
+   "FujiSSL RSA Extended Validation Secure Server CA 2"
   ],
   "alternative_scope": "same organization"
  }

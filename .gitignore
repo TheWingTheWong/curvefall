@@ -5,3 +5,4 @@ __pycache__/
 /data/
 .publish.json
 .DS_Store
+brag-output/
