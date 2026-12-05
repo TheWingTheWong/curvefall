@@ -24,21 +24,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Stop after the deadline
+        id: live
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20270331 ]; then echo "run=no" >> "$GITHUB_OUTPUT"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+        if: steps.live.outputs.run == 'yes'
       - run: uv python install 3.15 && uv sync --python 3.15
+        if: steps.live.outputs.run == 'yes'
       - name: Fetch pinned inputs
+        if: steps.live.outputs.run == 'yes'
         env:
           TRANCO_ID: Q2Z24
           TRANCO_TOP: "10000"
         run: sh scripts/fetch_data.sh
       - name: Scan top 10k
+        if: steps.live.outputs.run == 'yes'
         run: uv run curvefall scan --top 10000 --out data/tracker --concurrency 64
       - name: AIA and report
+        if: steps.live.outputs.run == 'yes'
         run: |
           uv run curvefall aia --out data/tracker
           uv run curvefall report --out data/tracker --site data/tracker-site --history site/data/history.json
       - name: Commit history point
+        if: steps.live.outputs.run == 'yes'
         run: |
           git config user.name "curvefall tracker"
           git config user.email "actions@users.noreply.github.com"

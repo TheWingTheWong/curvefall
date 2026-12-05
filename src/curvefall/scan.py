@@ -154,7 +154,7 @@ def make_contexts() -> tuple[ssl.SSLContext, list[ssl.SSLContext], list[str]]:
 
 
 async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: int = 64,
-                   timeout: float = 8.0, retry_concurrency: int = 16, progress: bool = True) -> Store:
+                   timeout: float = 8.0, retry_concurrency: int = 32, progress: bool = True) -> Store:
     # getaddrinfo runs in the loop's default executor, which has ~12 threads; with
     # dozens of handshakes in flight DNS would queue and eat the handshake timeout.
     import concurrent.futures as cf
@@ -200,7 +200,13 @@ async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: in
     await sweep(todo, concurrency, "scan")
     # Second chance, gently, for transient failures (the first pass runs hot).
     recs = store.records()
-    retry = [(r, d) for r, d in domains if recs.get(d, {}).get("error") in RETRYABLE]
+    def retryable(rec: dict) -> bool:
+        if rec.get("error") in RETRYABLE:
+            return True
+        # DNS: NXDOMAIN and "no A record" are answers; timeouts and SERVFAIL are not.
+        return rec.get("error") == "dns" and not any(
+            k in (rec.get("detail") or "") for k in ("NXDOMAIN", "no A record", "nodename nor servname"))
+    retry = [(r, d) for r, d in domains if retryable(recs.get(d, {}))]
     if retry:
         await sweep(retry, retry_concurrency, "retry")
     return store

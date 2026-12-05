@@ -139,3 +139,24 @@ def test_bad_signature_is_rejected():
                      .from_public_key(root.public).digest)
     lf = leaf("s.test", inter)
     assert judge([lf, i_forged], "s.test", Anchors([r]), NOW).status == "no_path"
+
+
+def test_ip_literal_matches_ip_san_only():
+    from datetime import timedelta
+    import ipaddress
+    import random
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from curvefall.pki import Cert
+    from factory import _hash_for
+    root = CA("R", "p384")
+    sub = CA("ip", "p256")
+    c = (x509.CertificateBuilder().subject_name(sub.subject).issuer_name(root.subject)
+         .public_key(sub.public).serial_number(random.getrandbits(63) + 1)
+         .not_valid_before(NOW - timedelta(days=1)).not_valid_after(NOW + timedelta(days=30))
+         .add_extension(x509.SubjectAlternativeName([x509.DNSName("dns.test"),
+                                                     x509.IPAddress(ipaddress.ip_address("10.0.0.7"))]), critical=False)
+         .sign(root.key, _hash_for(root.key)))
+    cert = Cert.from_der(c.public_bytes(Encoding.DER))
+    assert cert.matches_host("10.0.0.7") and cert.matches_host("dns.test")
+    assert not cert.matches_host("10.0.0.8") and not cert.matches_host("7.0.0.10")

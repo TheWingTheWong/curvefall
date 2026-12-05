@@ -107,6 +107,7 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
             r = json.loads(line)
             records[r["domain"]] = r
 
+    culprit_is_issuer = 0
     cf_nets = cloudflare_networks()
     cloudflare = Counter()
     status = Counter()
@@ -161,6 +162,7 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
                 per_bucket[b][k] += 1
         if v.x:
             c = v.culprit
+            culprit_is_issuer += bool(v.issuer is not None and c.spki == v.issuer.spki)
             e = cas.setdefault(c.spki, {
                 "cn": c.cn, "org": c.org, "spki": c.spki, "kind": c.kind,
                 "owner": owner_by_spki.get(c.spki) or c.org,
@@ -186,7 +188,12 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
     for e in cas.values():
         # Most-used first: the intermediates this census actually saw issuing certificates.
         used = Counter({cn: n for (cn, _kind), n in issuers.items()})
-        rank_alts = lambda names: sorted(set(names), key=lambda n: (-used[n], n))  # noqa: E731
+        # Prefer intermediates seen issuing in this census: an organization name alone also
+        # matches white-label sub-CAs (SSL.com's "3CX TLS Issuing RSA CA 2" has O=SSL Corporation).
+        def rank_alts(names):
+            names = sorted(set(names), key=lambda n: (-used[n], n))
+            seen = [n for n in names if used[n]]
+            return seen or names
         same_org = rank_alts(alts.get("org:" + e["org"], []))
         same_owner = rank_alts(alts.get("owner:" + e["owner"], []))
         e["alternatives"] = (same_org or same_owner)[:6]
@@ -213,6 +220,7 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
         "buckets": {str(k): dict(v) for k, v in per_bucket.items() if v["domains"]},
         "groups": dict(groups.most_common()),
         "cloudflare": dict(cloudflare),
+        "culprit_is_issuer": culprit_is_issuer,
         "top_issuers": [{"cn": cn, "kind": kind, "sites": n} for (cn, kind), n in issuers.most_common(25)],
     }
     # Every domain lands in exactly one bucket; the denominators must add up.
@@ -228,6 +236,9 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
         w.writerow(["rank", "domain", "host", "issuing_ca", "p256_ca", "p256_ca_org",
                     "no_alternative_in_ccadb", "server_has_non_p256_chain"])
         w.writerows(affected_rows)
+    import gzip
+    with open(scan_dir / "verdicts.jsonl", "rb") as src, gzip.open(site_data / "verdicts.jsonl.gz", "wb") as dst:
+        dst.write(src.read())
     for shard, entries in lookup.items():
         (site_data / "lookup" / f"{shard}.json").write_text(json.dumps(entries, separators=(",", ":")))
     if history is not None:

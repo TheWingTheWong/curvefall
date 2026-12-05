@@ -69,8 +69,11 @@ def chrome_context(strict: bool = True) -> tuple[ssl.SSLContext, list[str]]:
         notes.append(f"sigalgs:default ({e})")
     groups = list(CHROME_GROUPS)
     if hasattr(ctx, "get_groups"):
-        available = set(ctx.get_groups())
-        groups = [g for g in groups if g in available]
+        # get_groups() reports e.g. "x25519" in lower case; match case-insensitively.
+        available = {g.lower() for g in ctx.get_groups()}
+        groups = [g for g in groups if g.lower() in available]
+        if len(groups) < len(CHROME_GROUPS):
+            notes.append("missing-groups:" + ",".join(g for g in CHROME_GROUPS if g not in groups))
         if "X25519MLKEM768" not in groups:
             notes.append("no-mlkem")
     if hasattr(ctx, "set_groups"):

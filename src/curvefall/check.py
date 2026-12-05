@@ -90,8 +90,9 @@ def render(r: dict) -> str:
     if verdict == "affected":
         c = v.culprit
         lines.append(f"  P-256 CA key:       {c.cn} ({c.org}), SPKI sha256 {c.spki[:16]}...")
-        which = "the only path" if v.paths == 1 else f"all {v.paths} paths"
-        lines.append(f"  {which} Chrome can build contain a P-256 CA key;"
+        which = "the only path Chrome can build contains" if v.paths == 1 else \
+            f"all {v.paths} paths Chrome can build contain"
+        lines.append(f"  {which} a P-256 CA key;"
                      f" from {DEADLINE} Chrome shows a full-page warning.")
         if r.get("no_alternative_in_ccadb") is False:
             lines.append("  a cross-signed alternative exists in CCADB but the server does not send it;"

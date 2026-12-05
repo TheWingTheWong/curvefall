@@ -7,8 +7,8 @@ reachable sites with a valid certificate (24,071 of 81,041) can only reach a tru
 through a P-256 CA key, and on the cutoff date they get a full-page warning. It is almost one
 certificate: 96.0% of them hang off a single intermediate, Google Trust
 Services WE1, and 90.2% are served from Cloudflare's network.
-63% of the affected sites already hold an RSA certificate they could serve
-instead, but Chrome asks for ECDSA first, so the P-256 chain is the one it gets.**
+63% of the affected sites already hold a non-P-256 certificate (RSA or P-384) they
+could serve instead, but Chrome asks for ECDSA first, so the P-256 chain is the one it gets.**
 
 [![The census: headline number, per-rank shares and the CAs on the cliff](assets/headline.png)](https://thewingthewong.github.io/curvefall/)
 
@@ -81,9 +81,11 @@ What the numbers say:
   it, most of them on Cloudflare IPs. If the sites that get certificates from WE1 were moved to a
   non-P-256 issuer (GTS also runs RSA intermediates WR1 to WR4), 96.0% of the
   problem would go away without any site operator doing anything.
-- **The bounds coincide.** No affected site has an alternative path, not in what it serves, not via
-  AIA, and not among every intermediate disclosed to CCADB. WE1 is cross-signed once, by GlobalSign
-  Root R4, which is itself a P-256 root, so the cross-sign does not help.
+- **No path trick saves anyone.** On every affected site the P-256 key belongs to the CA that
+  signed the leaf itself, so every possible path starts with it. Sending a different
+  intermediate, AIA, cross-signs: none of it can help, only a certificate from another issuing key
+  can. That is also why the lower bound, the Chrome model and the upper bound come out identical
+  here. The bounds exist for P-256 keys higher up a chain, and this census found no such site.
 - **The long tail is worse than the head.** 20.0% of the top 1,000 are affected, against 30.2% of
   ranks 10,001 to 100,000. My guess is that big sites more often choose their own CA, while small ones take the CDN
   default.
@@ -99,7 +101,7 @@ group) and [uv](https://docs.astral.sh/uv/). One dependency: `cryptography`.
 ```sh
 git clone https://github.com/TheWingTheWong/curvefall && cd curvefall
 uv sync
-uv run pytest -q                                 # 115 tests, ~7 s, no network
+uv run pytest -q                                 # 117 tests, ~10 s, no network
 uv run curvefall check github.com example.com    # live verdicts, exit 2 if affected
 ```
 
@@ -146,7 +148,7 @@ Details that change the answer:
   a P-384 root and is P-256. Amazon Root CA 3 is itself a P-256 root.
 - **Which certificate the server picks.** Many large hosts hold an ECDSA and an RSA certificate and
   choose based on the ClientHello. The probe sends Chrome's cipher-suite, signature-algorithm
-  (ECDSA P-256 first) and group order. A second handshake that offers only RSA, then only P-384,
+  (ECDSA P-256 first) and group order, with key shares for both X25519MLKEM768 and X25519 as Chrome sends them. A second handshake that offers only RSA, then only P-384,
   finds out whether the server has a way out. One trap: in a client context, Python's
   `set_server_sigalgs()` sets the ClientHello list. `set_client_sigalgs()` only covers client
   certificates and silently changes nothing.
@@ -159,14 +161,17 @@ Details that change the answer:
   alternates, cycles, AIA-only issuers, CCADB-only alternatives) and compared with a naive path
   enumeration over the abstract graph. 20 more check order invariance and that adding certificates
   only ever adds paths.
-- **An independent validator agrees.** pyca/cryptography's Rust path builder
+- **An independent validator agrees.** This mostly guards against bugs in the path builder
+  (name chaining, signatures, AIA handling, anchors), because every affected site here fails at
+  the first hop. pyca/cryptography's Rust path builder
   (`PolicyBuilder.build_server_verifier`) gets the same roots and intermediates for a random 1,000
   of the valid sites. With the full store it finds a path for 1,000 of 1,000. With every P-256 key removed,
   "no path left" matches curvefall's "affected" on 1,000 of 1,000 (302 affected, 698 not)
   ([experiments/validation.json](experiments/validation.json)).
 - **The probe sees what Chrome sees.** For a random 100 sites (60 affected, 40 not), a real
-  headless Chrome loaded the page and reported the leaf it received via DevTools. It matched the
-  probe's leaf on 100 of 100 ([experiments/browser_sample.jsonl](experiments/browser_sample.jsonl)).
+  headless Chrome loaded the page and reported what it received via DevTools. It matched the probe
+  on 100 of 100: 49 on the full certificate chain, and 51, where a redirect had closed the
+  connection before the chain could be read, on the leaf's issuer and validity window ([experiments/browser_sample.jsonl](experiments/browser_sample.jsonl)).
   That includes dual-certificate hosts like github.com, where an RSA-first probe would have got the
   wrong chain.
 - **30 real chains, hand-checked.** Frozen from the census, with every path's key types read by hand:

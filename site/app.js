@@ -88,6 +88,7 @@ async function main() {
     (s.lower === s.upper ? `The bounds coincide: no site has an alternative path, served or anywhere in CCADB.` : `Bounds: ${pct(s.lower, s.valid)}% to ${pct(s.upper, s.valid)}%.`);
   const days = Math.ceil((new Date("2027-03-15T00:00:00Z") - Date.now()) / 864e5);
   $("#days").textContent = Math.max(0, days);
+  if (new URLSearchParams(location.search).has("still")) $(".countdown").hidden = true;  // for screenshots
 
   const labels = { 1000: "Top 1,000", 10000: "1,001 to 10,000", 100000: "10,001 to 100,000", 1000000: "100,001 to 1M" };
   const bk = Object.entries(s.buckets).map(([k, b]) => ({

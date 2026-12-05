@@ -68,7 +68,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--start", type=int, default=1)
     s.add_argument("--tranco", default=str(DATA / "tranco.csv"))
     s.add_argument("--out", default=str(DATA / "scan"))
-    s.add_argument("--concurrency", type=int, default=64)
+    s.add_argument("--concurrency", type=int, default=80)
     s.add_argument("--timeout", type=float, default=8.0)
     s.set_defaults(fn=cmd_scan)
 

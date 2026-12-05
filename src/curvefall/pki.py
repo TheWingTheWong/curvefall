@@ -164,8 +164,21 @@ class Cert:
             return []
         return [n.lower() for n in v.get_values_for_type(x509.DNSName)]
 
+    @cached_property
+    def ip_addresses(self) -> list[str]:
+        v = self._ext(ExtensionOID.SUBJECT_ALTERNATIVE_NAME)
+        if v is None:
+            return []
+        return [str(a) for a in v.get_values_for_type(x509.IPAddress)]
+
     def matches_host(self, host: str) -> bool:
-        return any(host_matches(pat, host) for pat in self.dns_names)
+        """DNS names for names; IP SANs (exact) for IP literals, as browsers do."""
+        import ipaddress
+        try:
+            ip = ipaddress.ip_address(host.strip("[]"))
+        except ValueError:
+            return any(host_matches(pat, host) for pat in self.dns_names)
+        return any(ipaddress.ip_address(a) == ip for a in self.ip_addresses)
 
 
 def host_matches(pattern: str, host: str) -> bool:
