@@ -10,6 +10,7 @@ from __future__ import annotations
 import concurrent.futures as cf
 import json
 import urllib.request
+import warnings
 from pathlib import Path
 
 from cryptography.hazmat.primitives.serialization import Encoding, pkcs7
@@ -27,8 +28,10 @@ def parse_bundle(body: bytes) -> list[Cert]:
     except ValueError:
         pass
     try:
-        return [Cert.from_der(c.public_bytes(Encoding.DER))
-                for c in pkcs7.load_der_pkcs7_certificates(body)]
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")  # many CAs publish BER-encoded .p7c bags
+            bag = pkcs7.load_der_pkcs7_certificates(body)
+        return [Cert.from_der(c.public_bytes(Encoding.DER)) for c in bag]
     except ValueError:
         return []
 
