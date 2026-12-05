@@ -68,7 +68,7 @@ def bucket_of(rank: int) -> int:
 
 
 def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str = "unknown",
-                 history: bool = False) -> dict:
+                 history: Path | None = None) -> dict:
     certs_der = load_certs(scan_dir)
     cert_cache: dict[str, Cert] = {}
 
@@ -201,8 +201,9 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
         w.writerows(affected_rows)
     for shard, entries in lookup.items():
         (site_data / "lookup" / f"{shard}.json").write_text(json.dumps(entries, separators=(",", ":")))
-    if history:
-        append_history(site_data / "history.json", summary, ca_list)
+    if history is not None:
+        history.parent.mkdir(parents=True, exist_ok=True)
+        append_history(history, summary, ca_list)
     return summary
 
 

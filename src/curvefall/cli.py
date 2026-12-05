@@ -39,7 +39,8 @@ def cmd_aia(a) -> int:
 def cmd_report(a) -> int:
     from .report import build_report
     build_report(Path(a.out), Path(a.ccadb), Path(a.site), tranco_id=Path(a.tranco_id).read_text().strip()
-                 if Path(a.tranco_id).exists() else "unknown")
+                 if Path(a.tranco_id).exists() else "unknown",
+                 history=Path(a.history) if a.history else None)
     return 0
 
 
@@ -81,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--ccadb", default=str(DATA / "ccadb-intermediates.csv"))
     s.add_argument("--site", default="site")
     s.add_argument("--tranco-id", default=str(DATA / "tranco.id"))
+    s.add_argument("--history", help="append a dated point to this history.json (daily tracker)")
     s.set_defaults(fn=cmd_report)
 
     a = p.parse_args(argv)

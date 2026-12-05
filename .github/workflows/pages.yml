@@ -1,0 +1,64 @@
+# Publishes site/ to GitHub Pages. Once a day it also rescans one pinned
+# top-10k list (Tranco Q2Z24, fixed for the whole tracker) from the runner and
+# appends a point to site/data/history.json, so the migration curve towards
+# 2027-03-15 is visible. The 100k headline data in site/data is never touched
+# by this job.
+name: pages
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  tracker:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv python install 3.15 && uv sync --python 3.15
+      - name: Fetch pinned inputs
+        env:
+          TRANCO_ID: Q2Z24
+          TRANCO_TOP: "10000"
+        run: sh scripts/fetch_data.sh
+      - name: Scan top 10k
+        run: uv run curvefall scan --top 10000 --out data/tracker --concurrency 64
+      - name: AIA and report
+        run: |
+          uv run curvefall aia --out data/tracker
+          uv run curvefall report --out data/tracker --site data/tracker-site --history site/data/history.json
+      - name: Commit history point
+        run: |
+          git config user.name "curvefall tracker"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data/history.json
+          git commit -m "data: daily top-10k tracker point" || exit 0
+          git push
+  deploy:
+    needs: [tracker]
+    if: always() && (needs.tracker.result == 'success' || needs.tracker.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

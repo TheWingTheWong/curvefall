@@ -13,8 +13,7 @@ if [ ! -s data/ccadb-intermediates.csv ]; then
 fi
 if [ ! -s data/tranco.csv ]; then
   ID="${TRANCO_ID:-$(curl -fsSL https://tranco-list.eu/top-1m-id)}"
-  curl -fsSL -o data/tranco.zip "https://tranco-list.eu/download_daily/${ID}"
-  unzip -o -q data/tranco.zip -d data/ && mv data/top-1m.csv data/tranco.csv && rm data/tranco.zip
+  curl -fsSL -o data/tranco.csv "https://tranco-list.eu/download/${ID}/${TRANCO_TOP:-1000000}"
   echo "$ID" > data/tranco.id
 fi
 if [ ! -s src/curvefall/data/root_store.certs ]; then
