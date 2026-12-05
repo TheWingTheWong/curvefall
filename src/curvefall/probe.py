@@ -55,10 +55,14 @@ def chrome_context(strict: bool = True) -> tuple[ssl.SSLContext, list[str]]:
             ctx.set_ciphersuites(CHROME_TLS13_SUITES)
         else:
             notes.append("tls13-suite-order:default")
-        if hasattr(ctx, "set_client_sigalgs"):
-            ctx.set_client_sigalgs(CHROME_SIGALGS)
+        # Naming trap: in a client context, set_server_sigalgs() is the list sent in the
+        # ClientHello signature_algorithms extension (the algorithms we accept from the
+        # server). set_client_sigalgs() only governs client-certificate signatures and
+        # does not change which certificate a dual-cert server picks.
+        if hasattr(ctx, "set_server_sigalgs"):
+            ctx.set_server_sigalgs(CHROME_SIGALGS)
         else:
-            raise ProbeSetupError("ssl.SSLContext.set_client_sigalgs is missing (needs Python 3.15)")
+            raise ProbeSetupError("ssl.SSLContext.set_server_sigalgs is missing (needs Python 3.15)")
     except (ssl.SSLError, ProbeSetupError) as e:
         if strict:
             raise ProbeSetupError(f"cannot shape ClientHello like Chrome: {e}") from e

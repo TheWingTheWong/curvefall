@@ -1,7 +1,7 @@
 [project]
 name = "curvefall"
 version = "0.1.0"
-description = "Add your description here"
+description = "Which sites fall off the P-256 cliff: Chrome distrusts ECDSA P-256 CA keys on 2027-03-15"
 readme = "README.md"
 authors = [
     { name = "Ansorjon Juraev", email = "145329570+TheWingTheWong@users.noreply.github.com" }
@@ -19,3 +19,6 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[project.scripts]
+curvefall = "curvefall.cli:main"

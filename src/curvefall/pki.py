@@ -17,7 +17,11 @@ from functools import cached_property
 from importlib import resources
 from pathlib import Path
 
+import warnings
+
 from cryptography import x509
+
+warnings.filterwarnings("ignore", message="Parsed a serial number")
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import dsa, ec, ed448, ed25519, rsa
 from cryptography.x509.oid import AuthorityInformationAccessOID, ExtensionOID
