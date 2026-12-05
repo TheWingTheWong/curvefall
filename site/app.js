@@ -82,7 +82,10 @@ async function main() {
   $("#scanDate").textContent = `scanned ${day}`;
   $("#heroPct").textContent = pct(s.x, s.valid);
   $("#heroLine").textContent = `of reachable top-100k sites with a valid certificate today (${fmt(s.x)} of ${fmt(s.valid)}) chain only through an ECDSA P-256 CA key. Chrome will show them a full-page warning unless they move to a different issuing CA; renewing from the same one changes nothing.`;
-  $("#heroBounds").textContent = `Bounds: ${pct(s.lower, s.valid)}% have no alternative path anywhere in the WebPKI; ${pct(s.upper, s.valid)}% have at least one P-256 path. ${fmt(s.dual)} of the affected sites already hold a non-P-256 certificate they could serve instead.`;
+  const top = cas[0];
+  const cf = s.cloudflare || {};
+  $("#heroBounds").innerHTML = `<b>${pct(top.sites, s.x)}%</b> of them hang off one intermediate, ${esc(top.org)} <b>${esc(top.cn)}</b>; <b>${pct(cf.x || 0, s.x)}%</b> are served from Cloudflare's network. ${pct(s.dual, s.x)}% already hold a non-P-256 certificate they could serve instead. ` +
+    (s.lower === s.upper ? `The bounds coincide: no site has an alternative path, served or anywhere in CCADB.` : `Bounds: ${pct(s.lower, s.valid)}% to ${pct(s.upper, s.valid)}%.`);
   const days = Math.ceil((new Date("2027-03-15T00:00:00Z") - Date.now()) / 864e5);
   $("#days").textContent = Math.max(0, days);
 

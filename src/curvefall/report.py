@@ -60,6 +60,23 @@ def owner_alternatives(ccadb, anchors: Anchors, when: datetime) -> dict[str, lis
     return out
 
 
+def cloudflare_networks():
+    """Cloudflare's published IPv4 ranges (vendored), to attribute affected sites to the CDN."""
+    import ipaddress
+    from importlib import resources
+    text = resources.files("curvefall").joinpath("data/cloudflare-ips-v4.txt").read_text()
+    return [ipaddress.ip_network(l.strip()) for l in text.splitlines() if l.strip() and not l.startswith("#")]
+
+
+def on_networks(ip: str | None, nets) -> bool:
+    import ipaddress
+    try:
+        a = ipaddress.ip_address(ip or "")
+    except ValueError:
+        return False
+    return any(a in n for n in nets)
+
+
 def bucket_of(rank: int) -> int:
     for b in BUCKETS:
         if rank <= b:
@@ -90,6 +107,8 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
             r = json.loads(line)
             records[r["domain"]] = r
 
+    cf_nets = cloudflare_networks()
+    cloudflare = Counter()
     status = Counter()
     failures = Counter()
     groups = Counter()
@@ -125,6 +144,9 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
             continue
         if r.get("group"):
             groups[r["group"]] += 1
+        if on_networks(r.get("ip"), cf_nets):
+            cloudflare["valid"] += 1
+            cloudflare["x"] += v.x
         issuers[(v.issuer.cn if v.issuer else v.root.cn, v.issuer.kind if v.issuer else v.root.kind)] += 1
         alt_safe = None
         if v.x and r.get("alt", {}).get("ok") and r["alt"]["chain"]:
@@ -162,8 +184,11 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
     when = last_ts or datetime.now(timezone.utc)
     alts = owner_alternatives(ccadb, anchors, when) if ccadb else {}
     for e in cas.values():
-        same_org = sorted(set(alts.get("org:" + e["org"], [])))
-        same_owner = sorted(set(alts.get("owner:" + e["owner"], [])))
+        # Most-used first: the intermediates this census actually saw issuing certificates.
+        used = Counter({cn: n for (cn, _kind), n in issuers.items()})
+        rank_alts = lambda names: sorted(set(names), key=lambda n: (-used[n], n))  # noqa: E731
+        same_org = rank_alts(alts.get("org:" + e["org"], []))
+        same_owner = rank_alts(alts.get("owner:" + e["owner"], []))
         e["alternatives"] = (same_org or same_owner)[:6]
         e["alternative_scope"] = "same organization" if same_org else ("same CCADB owner" if same_owner else "none")
 
@@ -187,8 +212,12 @@ def build_report(scan_dir: Path, ccadb_csv: Path, site_dir: Path, tranco_id: str
         "dual": sum(e["dual"] for e in cas.values()),
         "buckets": {str(k): dict(v) for k, v in per_bucket.items() if v["domains"]},
         "groups": dict(groups.most_common()),
+        "cloudflare": dict(cloudflare),
         "top_issuers": [{"cn": cn, "kind": kind, "sites": n} for (cn, kind), n in issuers.most_common(25)],
     }
+    # Every domain lands in exactly one bucket; the denominators must add up.
+    assert summary["domains"] == sum(failures.values()) + sum(status.values()), "denominators do not add up"
+    assert summary["lower"] <= summary["x"] <= summary["upper"] <= summary["valid"]
     site_data = site_dir / "data"
     (site_data / "lookup").mkdir(parents=True, exist_ok=True)
     (site_data / "summary.json").write_text(json.dumps(summary, indent=1))

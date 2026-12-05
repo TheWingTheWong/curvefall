@@ -1,0 +1,876 @@
+[
+ {
+  "cn": "WE1",
+  "org": "Google Trust Services",
+  "spki": "908769e8d34477cc2cba0632c88605b22d7294c0840f78596d247c645b1afc0e",
+  "kind": "p256",
+  "owner": "Google Trust Services LLC",
+  "is_root": false,
+  "sites": 23113,
+  "lower": 23113,
+  "dual": 14630,
+  "top": [
+   "cloudflare.com",
+   "centinel-analytica.com",
+   "vimeo.com",
+   "workers.dev",
+   "chatgpt.com",
+   "openai.com",
+   "shopify.com",
+   "discord.gg"
+  ],
+  "best_rank": 2,
+  "alternatives": [
+   "WR1",
+   "WR2",
+   "WR3",
+   "WR4"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "WE2",
+  "org": "Google Trust Services",
+  "spki": "be1efc292835472e0d6aa183575d30fdc4dbf551f7050519a0258d6bddd6fc46",
+  "kind": "p256",
+  "owner": "Google Trust Services LLC",
+  "is_root": false,
+  "sites": 353,
+  "lower": 353,
+  "dual": 320,
+  "top": [
+   "google.com",
+   "gstatic.com",
+   "googleapis.com",
+   "youtube.com",
+   "googlevideo.com",
+   "googletagmanager.com",
+   "doubleclick.net",
+   "googleusercontent.com"
+  ],
+  "best_rank": 1,
+  "alternatives": [
+   "WR1",
+   "WR2",
+   "WR3",
+   "WR4"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "ZeroSSL ECC DV SSL CA 2",
+  "org": "ZeroSSL GmbH",
+  "spki": "c70ca36f968deed4915a3d365d265ad9c2862f15cb74a1d405f2d3ffbb708e14",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 191,
+  "lower": 191,
+  "dual": 20,
+  "top": [
+   "2gis.com",
+   "check24.de",
+   "2giskz.app",
+   "footmercato.net",
+   "xfeed.com",
+   "futbol24.com",
+   "losandes.com.ar",
+   "bangkokpost.com"
+  ],
+  "best_rank": 834,
+  "alternatives": [
+   "ZeroSSL RSA DV SSL CA 2",
+   "ZeroSSL RSA EV SSL CA 2",
+   "ZeroSSL RSA OV SSL CA 2"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Cloudflare TLS Issuing ECC CA 3",
+  "org": "SSL Corporation",
+  "spki": "e38be21734c2fa1fcbfb7387460e11b39bf8f80729cc766f23d4e77b64433469",
+  "kind": "p256",
+  "owner": "SSL.com",
+  "is_root": false,
+  "sites": 90,
+  "lower": 90,
+  "dual": 86,
+  "top": [
+   "example.com",
+   "bugsnag.com",
+   "visa.cn",
+   "statcounter.com",
+   "3bmeteo.com",
+   "example.org",
+   "visa.com",
+   "zstaticcdn.com"
+  ],
+  "best_rank": 184,
+  "alternatives": [
+   "3CX TLS Issuing RSA CA 2",
+   "AnsonNet TLS Issuing RSA CA 2",
+   "Cloudflare TLS Issuing RSA CA 2",
+   "Cloudflare TLS Issuing RSA CA 3",
+   "Cloudflare TLS Issuing RSA CA 4",
+   "Crowdstrike, Inc. OV TLS Issuing ECC CA 1"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Sectigo Public Server Authentication CA DV E36",
+  "org": "Sectigo Limited",
+  "spki": "6526a0bc3ce396d2e47b05c406e0f1233a56fdda55c3526ebef99dd21864cdd6",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 73,
+  "lower": 73,
+  "dual": 4,
+  "top": [
+   "github.com",
+   "idnes.cz",
+   "kasserver.com",
+   "dnsimple.com",
+   "habr.com",
+   "ravelry.com",
+   "rtb-oveeo.com",
+   "qustodio.com"
+  ],
+  "best_rank": 33,
+  "alternatives": [
+   "Sectigo CN Public Server Authentication CA DV R31",
+   "Sectigo CN Public Server Authentication CA EV R31",
+   "Sectigo CN Public Server Authentication CA OV R31",
+   "Sectigo Partners - Server Authentication - ECC",
+   "Sectigo Partners - Server Authentication - RSA",
+   "Sectigo Public Server Authentication CA DV E29"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Sectigo Public Server Authentication CA OV E36",
+  "org": "Sectigo Limited",
+  "spki": "0b4aee1baa6a26a7be5037c93b4d8e5a6876a9a1a2f122b22647de65daa0d0d7",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 73,
+  "lower": 73,
+  "dual": 10,
+  "top": [
+   "trendmicro.com",
+   "lowes.com",
+   "threema.ch",
+   "starbucks.com",
+   "arbeitsagentur.de",
+   "redbull.com",
+   "glance-cdn.com",
+   "fnac.com"
+  ],
+  "best_rank": 470,
+  "alternatives": [
+   "Sectigo CN Public Server Authentication CA DV R31",
+   "Sectigo CN Public Server Authentication CA EV R31",
+   "Sectigo CN Public Server Authentication CA OV R31",
+   "Sectigo Partners - Server Authentication - ECC",
+   "Sectigo Partners - Server Authentication - RSA",
+   "Sectigo Public Server Authentication CA DV E29"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 M04",
+  "org": "Amazon",
+  "spki": "f1d71264818e9242405d5ef5307da5b0526e1bc4f61a4900ab7a06c1d0b8b07a",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 50,
+  "lower": 50,
+  "dual": 3,
+  "top": [
+   "statuspage.io",
+   "straitstimes.com",
+   "atl-paas.net",
+   "virtualmin.com",
+   "willhaben.at",
+   "xs4all.nl",
+   "cloudamqp.com",
+   "tracxn.com"
+  ],
+  "best_rank": 828,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 M01",
+  "org": "Amazon",
+  "spki": "427dab55bc82df04137b8aca241f5753559a0adc2d04da6eb0cedfe5e1e38fd3",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 41,
+  "lower": 41,
+  "dual": 3,
+  "top": [
+   "datadome.co",
+   "richaudience.com",
+   "adswizz.com",
+   "opsgenie.com",
+   "fpjs.io",
+   "adlightning.com",
+   "widgetable.net",
+   "marcopolo.me"
+  ],
+  "best_rank": 1027,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Sectigo Public Server Authentication CA EV E36",
+  "org": "Sectigo Limited",
+  "spki": "955533550829eb44a53e5e04e7f35dec62e5834a9d42480dcf7f5822bf18c052",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 12,
+  "lower": 12,
+  "dual": 2,
+  "top": [
+   "namecheap.com",
+   "huntington.com",
+   "rabobank.nl",
+   "interpol.int",
+   "abnamro.nl",
+   "rabobank.com",
+   "mueller.de",
+   "ameritas.com"
+  ],
+  "best_rank": 221,
+  "alternatives": [
+   "Sectigo CN Public Server Authentication CA DV R31",
+   "Sectigo CN Public Server Authentication CA EV R31",
+   "Sectigo CN Public Server Authentication CA OV R31",
+   "Sectigo Partners - Server Authentication - ECC",
+   "Sectigo Partners - Server Authentication - RSA",
+   "Sectigo Public Server Authentication CA DV E29"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Cloudflare TLS Issuing ECC CA 4",
+  "org": "SSL Corporation",
+  "spki": "1959e38fb7d3fc16bee5e20e834e2c6667bf0e9e6b9806b86bd40a6d66c716d0",
+  "kind": "p256",
+  "owner": "SSL.com",
+  "is_root": false,
+  "sites": 12,
+  "lower": 12,
+  "dual": 11,
+  "top": [
+   "spotv24.com",
+   "gol-da-sorte.com",
+   "seti.org",
+   "imem.me",
+   "surfer.ai",
+   "ijf.org",
+   "learner.org",
+   "sehuatang.net"
+  ],
+  "best_rank": 10037,
+  "alternatives": [
+   "3CX TLS Issuing RSA CA 2",
+   "AnsonNet TLS Issuing RSA CA 2",
+   "Cloudflare TLS Issuing RSA CA 2",
+   "Cloudflare TLS Issuing RSA CA 3",
+   "Cloudflare TLS Issuing RSA CA 4",
+   "Crowdstrike, Inc. OV TLS Issuing ECC CA 1"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Apple Public Server ECC CA 1 - G1",
+  "org": "Apple Inc.",
+  "spki": "8d3f1f195c7a040f73e1aaf13820532b6c5f847e9485ca3b762431fa4e58a37f",
+  "kind": "p256",
+  "owner": "DigiCert",
+  "is_root": false,
+  "sites": 9,
+  "lower": 9,
+  "dual": 9,
+  "top": [
+   "icloud.com",
+   "mzstatic.com",
+   "apple.com.cn",
+   "swift.org",
+   "claris.com",
+   "maps.apple",
+   "appstore.com",
+   "filemaker.com"
+  ],
+  "best_rank": 57,
+  "alternatives": [
+   "Apple Public EV Server RSA CA 1 - G1",
+   "Apple Public EV Server RSA CA 4 - G1",
+   "Apple Public Server RSA CA 1 - G1",
+   "Apple Public Server RSA CA 11 - G1"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S17",
+  "org": "Amazon",
+  "spki": "79a3b60989ded14476e26c50ffa260828cf259bfd42c0537152c0618ac9cfa2c",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 7,
+  "lower": 7,
+  "dual": 1,
+  "top": [
+   "bitbucket.org",
+   "helpshift.com",
+   "bluradio.com",
+   "picdrop.com",
+   "outsystems.com",
+   "noticiascaracol.com",
+   "caracoltv.com"
+  ],
+  "best_rank": 2096,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "InCommon ECC OV SSL CA 3",
+  "org": "InCommon, LLC",
+  "spki": "2319632af30ed3f2557eee5851bddde06b6fb9af4c371242a8f5ec53a9ebe218",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 5,
+  "lower": 5,
+  "dual": 0,
+  "top": [
+   "iastate.edu",
+   "ku.edu",
+   "jmu.edu",
+   "umsl.edu",
+   "bakerlab.org"
+  ],
+  "best_rank": 3584,
+  "alternatives": [
+   "InCommon RSA OV SSL CA 3"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S21",
+  "org": "Amazon",
+  "spki": "3b928ed85e117de1c50b9b3f50de954a72fa5eb4f2c4cbc7c14d0127aed2de91",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 5,
+  "lower": 5,
+  "dual": 0,
+  "top": [
+   "invoicehome.com",
+   "spotrac.com",
+   "escapadarural.com",
+   "santillana.es",
+   "youriguide.com"
+  ],
+  "best_rank": 21024,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S14",
+  "org": "Amazon",
+  "spki": "f2ca53f7ce82d04c95c09cc2f2fa7ec157d0f8fece09690a1aa6f1e303e6b753",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 5,
+  "lower": 5,
+  "dual": 0,
+  "top": [
+   "rsk.co",
+   "freestrip.chat",
+   "stripchat.dad",
+   "radarbotservices.com",
+   "subs.com"
+  ],
+  "best_rank": 61392,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S18",
+  "org": "Amazon",
+  "spki": "2b019e3974875c88ebb48a28eb8e1138ccdaffb9a641446b304a1826aae6a761",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 3,
+  "lower": 3,
+  "dual": 0,
+  "top": [
+   "siemens.com",
+   "sheffield.gov.uk",
+   "guthaben.de"
+  ],
+  "best_rank": 1143,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "InCommon ECC Server CA 2",
+  "org": "Internet2",
+  "spki": "50977b10a35a28fd08e403a63d58d3b2615eca6efc6eec89fd45a851162ebd00",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 3,
+  "lower": 3,
+  "dual": 0,
+  "top": [
+   "buffalo.edu",
+   "wpi.edu",
+   "csub.edu"
+  ],
+  "best_rank": 5173,
+  "alternatives": [
+   "InCommon RSA IGTF Server CA 2",
+   "InCommon RSA IGTF Server CA 3",
+   "InCommon RSA Server CA 2"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S15",
+  "org": "Amazon",
+  "spki": "c4230c611de02454278ada43b46ca0f9df536468a70f75feb08db4103bb8c49f",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 3,
+  "lower": 3,
+  "dual": 1,
+  "top": [
+   "sciam.com",
+   "jinshuju.net",
+   "fielmann.de"
+  ],
+  "best_rank": 23337,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "e-Szigno OV TLS CA 2026",
+  "org": "Microsec Ltd.",
+  "spki": "f07a28a8321be9d7988af688ae33276d2566e4f9cacece0cba6f5c0f5fb636dc",
+  "kind": "p256",
+  "owner": "Microsec Ltd.",
+  "is_root": false,
+  "sites": 3,
+  "lower": 3,
+  "dual": 0,
+  "top": [
+   "ksh.hu",
+   "vegas.hu",
+   "dijnet.hu"
+  ],
+  "best_rank": 67830,
+  "alternatives": [
+   "Advanced Class 2 e-Szigno CA 2009",
+   "Advanced Class 3 e-Szigno CA 2009",
+   "Advanced Code Signing Class2 e-Szigno CA 2016",
+   "Advanced Code Signing Class3 e-Szigno CA 2016",
+   "Advanced Pseudonymous e-Szigno CA 2009",
+   "Advanced eIDAS Class2 e-Szigno CA 2016"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Apple Public EV Server ECC CA 1 - G1",
+  "org": "Apple Inc.",
+  "spki": "2ebd9f63cf5ab1b13da2177b596f2d2c8d29be83cb5fe5adfcdee63feae2ddcd",
+  "kind": "p256",
+  "owner": "DigiCert",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 2,
+  "top": [
+   "apple.com",
+   "itunes.com"
+  ],
+  "best_rank": 12,
+  "alternatives": [
+   "Apple Public EV Server RSA CA 1 - G1",
+   "Apple Public EV Server RSA CA 4 - G1",
+   "Apple Public Server RSA CA 1 - G1",
+   "Apple Public Server RSA CA 11 - G1"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Alpiro ECC DV SSL CA 2",
+  "org": "Alpiro s.r.o.",
+  "spki": "df9386bbc5bfc9d47541830c02a82b699d0f6540e7299beb688bb598defcf7e7",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 0,
+  "top": [
+   "datart.cz",
+   "nay.sk"
+  ],
+  "best_rank": 10662,
+  "alternatives": [
+   "Alpiro RSA DV SSL CA 2",
+   "Alpiro RSA EV SSL CA 2",
+   "Alpiro RSA OV SSL CA 2",
+   "AlpiroSSL ECC DV CA",
+   "AlpiroSSL ECC EV CA",
+   "AlpiroSSL ECC OV CA"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S19",
+  "org": "Amazon",
+  "spki": "d913b31a5db90940588fac97f096112050e58fd59c3303c2189363f055930d06",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 2,
+  "top": [
+   "protrafficinspector.com",
+   "pscrb.fm"
+  ],
+  "best_rank": 11884,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S20",
+  "org": "Amazon",
+  "spki": "f8bcc420beda57d0314f7df3bfb9b17f71e9e8b5bb40a16fcd443011f8422a41",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 1,
+  "top": [
+   "finlex.fi",
+   "moneybird.com"
+  ],
+  "best_rank": 38380,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "e-Szigno OV TLS CA 2023",
+  "org": "Microsec Ltd.",
+  "spki": "081a4a2946275ae60d8f29fa0380baf9f6c83a107991b5f5ae41e9049fbb8346",
+  "kind": "p256",
+  "owner": "Microsec Ltd.",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 0,
+  "top": [
+   "mavcsoport.hu",
+   "parlament.hu"
+  ],
+  "best_rank": 47160,
+  "alternatives": [
+   "Advanced Class 2 e-Szigno CA 2009",
+   "Advanced Class 3 e-Szigno CA 2009",
+   "Advanced Code Signing Class2 e-Szigno CA 2016",
+   "Advanced Code Signing Class3 e-Szigno CA 2016",
+   "Advanced Pseudonymous e-Szigno CA 2009",
+   "Advanced eIDAS Class2 e-Szigno CA 2016"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "SSL2BUY EMEA ECC Domain Validation Secure Server CA",
+  "org": "SSL2BUY EMEA LLC",
+  "spki": "a91963a1b6c517eda407fe28658036e5d577d9b03849fd6068d397c04ba4573a",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 2,
+  "lower": 2,
+  "dual": 0,
+  "top": [
+   "wbidder09042026.com",
+   "big.one"
+  ],
+  "best_rank": 87455,
+  "alternatives": [
+   "SSL2BUY EMEA RSA Domain Validation Secure Server CA",
+   "SSL2BUY EMEA RSA Extended Validation Secure Server CA",
+   "SSL2BUY EMEA RSA Organization Validation Secure Server CA"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Sectigo Public Server Authentication CA OV E40",
+  "org": "Sectigo Limited",
+  "spki": "eedcf6eb72ec9f3c8bc9a018252fa44d596a463e1781b00864dfb8650a92226e",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "easyjet.com"
+  ],
+  "best_rank": 4301,
+  "alternatives": [
+   "Sectigo CN Public Server Authentication CA DV R31",
+   "Sectigo CN Public Server Authentication CA EV R31",
+   "Sectigo CN Public Server Authentication CA OV R31",
+   "Sectigo Partners - Server Authentication - ECC",
+   "Sectigo Partners - Server Authentication - RSA",
+   "Sectigo Public Server Authentication CA DV E29"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S06",
+  "org": "Amazon",
+  "spki": "2f7ac145258f4c580204ee06148f2cc3761e19401c6888aed5c6bff66d2cec33",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 1,
+  "top": [
+   "canlidoviz.com"
+  ],
+  "best_rank": 17237,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "GoGetSSL ECC DV SSL CA 2",
+  "org": "GoGetSSL",
+  "spki": "55346db3128d867a85afbcd5e15f403aaa3284ad9143cacf384bc81fbb928550",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "plazavea.com.pe"
+  ],
+  "best_rank": 19242,
+  "alternatives": [
+   "GoGetSSL RSA DV CA",
+   "GoGetSSL RSA DV SSL CA 2",
+   "GoGetSSL RSA EV CA",
+   "GoGetSSL RSA EV SSL CA 2",
+   "GoGetSSL RSA OV CA",
+   "GoGetSSL RSA OV SSL CA 2"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Amazon ECDSA 256 S08",
+  "org": "Amazon",
+  "spki": "52e27bc741fda3421b50dc90855e01994d8d893381ddf6503d1e3033157c54aa",
+  "kind": "p256",
+  "owner": "Amazon Trust Services",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "sandiego.edu"
+  ],
+  "best_rank": 20472,
+  "alternatives": [
+   "Amazon ECDSA 384 M01",
+   "Amazon ECDSA 384 M02",
+   "Amazon ECDSA 384 M03",
+   "Amazon ECDSA 384 M04",
+   "Amazon ECDSA 384 M05",
+   "Amazon ECDSA 384 M06"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Corporation Service Company ECC OV SSL CA 2",
+  "org": "Corporation Service Company",
+  "spki": "f24e6398bff4c0ac2e4153f0f6c8df42cbb634bfcb2350488a3a90df3f723949",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "toryburch.com"
+  ],
+  "best_rank": 30257,
+  "alternatives": [
+   "Corporation Service Company RSA DV SSL CA 2",
+   "Corporation Service Company RSA OV SSL CA",
+   "Corporation Service Company RSA OV SSL CA 2",
+   "Trusted Secure Certificate Authority DV"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "sslTrus ECC DV SSL CA 2",
+  "org": "sslTrus Inc.",
+  "spki": "faa4ec52d9f2247b52c6fe71e9f55528a5f427aea7074699d2ad4bf281217062",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "yd126.com"
+  ],
+  "best_rank": 31230,
+  "alternatives": [
+   "sslTrus GCC E5 OV TLS CA 2024",
+   "sslTrus GCC R6 DV TLS CA 2024",
+   "sslTrus GCC R6 EV TLS CA 2024",
+   "sslTrus GCC R6 OV TLS CA 2024",
+   "sslTrus RSA DV SSL CA 2",
+   "sslTrus RSA EV SSL CA 2"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "Sectigo ECC Domain Validation Secure Server CA",
+  "org": "Sectigo Limited",
+  "spki": "e98044f242b8779275aaed70123ca82aacc422fc916391f233f341db029d719a",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "bits-pilani.ac.in"
+  ],
+  "best_rank": 47628,
+  "alternatives": [
+   "Sectigo CN Public Server Authentication CA DV R31",
+   "Sectigo CN Public Server Authentication CA EV R31",
+   "Sectigo CN Public Server Authentication CA OV R31",
+   "Sectigo Partners - Server Authentication - ECC",
+   "Sectigo Partners - Server Authentication - RSA",
+   "Sectigo Public Server Authentication CA DV E29"
+  ],
+  "alternative_scope": "same organization"
+ },
+ {
+  "cn": "FujiSSL ECC Organization Validation Secure Server CA 2",
+  "org": "Nijimo, Inc.",
+  "spki": "b2a71b5f4eaf5ca710fef814c7fe2774cf167d0aded875391b53bca79c0b15be",
+  "kind": "p256",
+  "owner": "Sectigo",
+  "is_root": false,
+  "sites": 1,
+  "lower": 1,
+  "dual": 0,
+  "top": [
+   "tmu.ac.jp"
+  ],
+  "best_rank": 59697,
+  "alternatives": [
+   "FujiSSL RSA Domain Validation Secure Server CA 2",
+   "FujiSSL RSA Extended Validation Secure Server CA 2",
+   "FujiSSL RSA Organization Validation Secure Server CA 2"
+  ],
+  "alternative_scope": "same organization"
+ }
+]
