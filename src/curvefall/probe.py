@@ -113,7 +113,18 @@ def classify_error(exc: BaseException) -> str:
     return "other"
 
 
-async def resolve(host: str, port: int, timeout: float) -> str:
+async def resolve(host: str, port: int, timeout: float, public_dns: bool = False) -> str:
+    try:
+        socket.inet_pton(socket.AF_INET6 if ":" in host else socket.AF_INET, host)
+        return host
+    except OSError:
+        pass
+    if public_dns:
+        from .dns import DnsError, resolve_a
+        try:
+            return await resolve_a(host)
+        except DnsError as e:
+            raise socket.gaierror(socket.EAI_NONAME, str(e)) from e
     loop = asyncio.get_running_loop()
     infos = await asyncio.wait_for(
         loop.getaddrinfo(host, port, type=socket.SOCK_STREAM), timeout)
@@ -123,15 +134,24 @@ async def resolve(host: str, port: int, timeout: float) -> str:
 
 
 async def handshake(host: str, port: int = 443, ctx: ssl.SSLContext | None = None,
-                    timeout: float = 10.0, sni: str | None = None) -> Handshake:
-    """Connect, complete the TLS handshake, grab the served chain, close."""
+                    timeout: float = 10.0, sni: str | None = None, public_dns: bool = False) -> Handshake:
+    """Connect, complete the TLS handshake, grab the served chain, close.
+
+    ``public_dns`` resolves through public recursive resolvers instead of the
+    system resolver (used by the census; ``check`` keeps the system resolver so
+    internal names work)."""
     if ctx is None:
         ctx, _ = chrome_context(strict=False)
     hs = Handshake(host=host, port=port)
     t0 = time.monotonic()
     writer = None
     try:
-        hs.ip = await resolve(host, port, timeout)
+        try:
+            hs.ip = await resolve(host, port, timeout, public_dns)
+        except (asyncio.TimeoutError, TimeoutError):
+            hs.error, hs.detail = "dns", "resolver timeout"
+            hs.ms = int((time.monotonic() - t0) * 1000)
+            return hs
         _, writer = await asyncio.wait_for(
             asyncio.open_connection(hs.ip, port, ssl=ctx, server_hostname=sni or host,
                                     ssl_handshake_timeout=timeout),

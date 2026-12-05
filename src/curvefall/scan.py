@@ -123,7 +123,7 @@ async def probe_domain(rank: int, domain: str, ctx: ssl.SSLContext, alt_ctxs: li
     attempts = []
     chosen = None
     for host in (domain, f"www.{domain}") if not domain.startswith("www.") else (domain,):
-        hs = await handshake(host, ctx=ctx, timeout=timeout)
+        hs = await handshake(host, ctx=ctx, timeout=timeout, public_dns=True)
         attempts.append(hs)
         if hs.ok and _leaf_matches(hs.chain, host):
             chosen = hs
@@ -136,7 +136,7 @@ async def probe_domain(rank: int, domain: str, ctx: ssl.SSLContext, alt_ctxs: li
     rec["tried"] = [{"host": a.host, "error": a.error} for a in attempts if a is not chosen]
     if chosen.ok and _served_has_p256_ca(chosen.chain):
         for i, actx in enumerate(alt_ctxs):
-            alt = await handshake(chosen.host, ctx=actx, timeout=timeout)
+            alt = await handshake(chosen.host, ctx=actx, timeout=timeout, public_dns=True)
             rec["alt"] = {"ok": alt.ok, "via": i, "error": alt.error, "chain": store.add_chain(alt.chain)}
             if alt.ok:
                 break
@@ -155,6 +155,10 @@ def make_contexts() -> tuple[ssl.SSLContext, list[ssl.SSLContext], list[str]]:
 
 async def run_scan(domains: list[tuple[int, str]], outdir: Path, concurrency: int = 64,
                    timeout: float = 8.0, retry_concurrency: int = 16, progress: bool = True) -> Store:
+    # getaddrinfo runs in the loop's default executor, which has ~12 threads; with
+    # dozens of handshakes in flight DNS would queue and eat the handshake timeout.
+    import concurrent.futures as cf
+    asyncio.get_running_loop().set_default_executor(cf.ThreadPoolExecutor(max_workers=concurrency * 2))
     store = Store(outdir)
     done = store.records()
     todo = [(r, d) for r, d in domains if d not in done]

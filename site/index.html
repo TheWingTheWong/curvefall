@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curvefall: who falls off the P-256 cliff on 15 March 2027</title>
+<meta name="description" content="Chrome stops trusting ECDSA P-256 CA keys on 2027-03-15. A census of the Tranco top 100k: which sites chain to one, through which CAs, and whether they already hold a way out.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">curvefall &middot; census of the Tranco top 100k &middot; <span id="scanDate">…</span></p>
+    <h1>On <time datetime="2027-03-15">15 March 2027</time> Chrome stops trusting P-256 CA keys.</h1>
+    <div class="hero">
+      <div class="big"><span id="heroPct">…</span><small>%</small></div>
+      <div class="herotext">
+        <p id="heroLine">of reachable top-100k sites with a valid certificate chain to an ECDSA P-256 CA key today. Chrome will show them a full-page warning unless they move to a different issuing CA.</p>
+        <p class="muted" id="heroBounds"></p>
+        <p class="countdown"><strong id="days">…</strong> days left</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Look up a site</h2>
+    <form id="lookup" autocomplete="off">
+      <input id="q" type="text" placeholder="example.com" aria-label="domain" spellcheck="false">
+      <button type="submit">Check</button>
+    </form>
+    <div id="answer" class="answer" aria-live="polite"></div>
+    <p class="muted small">Covers the scanned top 100k. For anything else, including internal hosts, run
+      <code>uvx --from git+https://github.com/TheWingTheWong/curvefall curvefall check your.host</code>.</p>
+  </section>
+
+  <section>
+    <h2>The bigger the site, the likelier it is on the cliff</h2>
+    <p class="muted">Share of sites with a valid Chrome path today whose every path runs through a P-256 CA key, by Tranco rank.</p>
+    <div id="buckets" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>Who is on the cliff</h2>
+    <p class="muted">Each row is one P-256 CA key: the certificate nearest the site on the path Chrome builds. "Server has a way out" counts sites that already serve a non-P-256 chain to clients that do not ask for ECDSA P-256; Chrome asks for it first, so today it gets the affected one.</p>
+    <div class="tablewrap"><table id="cas">
+      <thead><tr><th>P-256 CA</th><th>Organization</th><th class="num">Sites</th><th class="bar">Share of affected</th><th class="num">Server has a way out</th><th>Same CA's non-P-256 intermediates</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <p class="small"><a href="data/affected.csv" download>Download every affected site (CSV)</a> &middot; <a href="data/cas.json">cas.json</a> &middot; <a href="data/summary.json">summary.json</a></p>
+  </section>
+
+  <section>
+    <h2>Issuers of today's valid chains</h2>
+    <p class="muted">Most common issuing CAs on the path Chrome builds, with the key type of that CA. P-256 issuers are marked.</p>
+    <div id="issuers" class="chart"></div>
+  </section>
+
+  <section id="trackerSection" hidden>
+    <h2>Daily tracker: top 10k</h2>
+    <p class="muted">A fixed top-10k list rescanned every day from GitHub's runners. A separate series from the 100k headline: different list, different vantage point.</p>
+    <div id="tracker" class="chart"></div>
+  </section>
+
+  <section>
+    <h2>Meanwhile, on the other 256-bit curve</h2>
+    <p class="muted">Key exchange the same handshakes negotiated when offered Chrome's groups (X25519MLKEM768, X25519, P-256, P-384). Only the hybrid ML-KEM group protects recorded traffic if 256-bit curves fall.</p>
+    <div id="groups" class="chart"></div>
+  </section>
+
+  <section class="method">
+    <h2>Method</h2>
+    <ul id="method"></ul>
+    <p class="small"><a href="https://github.com/TheWingTheWong/curvefall">Source, tests and raw-data instructions on GitHub</a>.</p>
+  </section>
+</main>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
