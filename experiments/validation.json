@@ -1,0 +1,13 @@
+{
+ "sample": 1000,
+ "seed": 7,
+ "a_agreement": 1.0,
+ "b_agreement": 1.0,
+ "tally": {
+  "a_agree": 1000,
+  "b_agree": 1000,
+  "b_agree_safe": 698,
+  "b_agree_affected": 302
+ },
+ "disagreements": []
+}

@@ -2,12 +2,13 @@
 
 **On 15 March 2027 Chrome stops trusting certificate authorities whose keys are ECDSA P-256.
 Google announced it on 3 December and gave no numbers. I scanned the Tranco top 100,000 the way
-Chrome connects and built every certificate path Chrome could build. Today, {X_PCT}% of the
-reachable sites with a valid certificate ({X} of {VALID}) can only reach a trusted root through a
-P-256 CA key. On the cutoff date they get a full-page warning. {TOP_SHARE}% of them hang off just
-{TOP_N} intermediates, led by Google Trust Services' {TOP1} ({TOP1_SITES} sites). {DUAL_PCT}% of the
-affected sites already hold an RSA certificate they could serve instead, but Chrome asks for ECDSA
-first, so that is the chain it gets.**
+Chrome connects and built every certificate path Chrome could build. Today 29.7% of the
+reachable sites with a valid certificate (24,071 of 81,041) can only reach a trusted root
+through a P-256 CA key, and on the cutoff date they get a full-page warning. It is almost one
+certificate: 96.0% of them hang off a single intermediate, Google Trust
+Services WE1, and 90.2% are served from Cloudflare's network.
+63% of the affected sites already hold an RSA certificate they could serve
+instead, but Chrome asks for ECDSA first, so the P-256 chain is the one it gets.**
 
 [![The census: headline number, per-rank shares and the CAs on the cliff](assets/headline.png)](https://thewingthewong.github.io/curvefall/)
 
@@ -21,11 +22,74 @@ also a checker, `curvefall check host`, which gives the same verdict for any end
 reach, including internal ones, and exits non-zero when it is affected. That makes it usable in
 CI or monitoring.
 
-{CHECK_OUTPUT}
+```console
+$ uv run curvefall check github.com discord.com wikipedia.org
+github.com:443                   AFFECTED
+  path Chrome builds: github.com [p256] <- Sectigo Public Server Authentication CA DV E36 [p256] <- Sectigo Public Server Authentication Root E46 [p384]
+  P-256 CA key:       Sectigo Public Server Authentication CA DV E36 (Sectigo Limited), SPKI sha256 6526a0bc3ce396d2...
+  the only path Chrome can build contain a P-256 CA key; from 2027-03-15 Chrome shows a full-page warning.
+  this server also holds a chain without P-256 CAs: github.com [rsa4096] <- Sectigo Public Server Authentication CA DV R36 [rsa3072] <- Sectigo Public Server Authentication Root R46 [rsa4096]
+  fix: stop serving the ECDSA certificate (Chrome prefers it), or reissue it from a non-P-256 intermediate.
+discord.com:443                  AFFECTED
+  path Chrome builds: discord.com [p256] <- WE1 [p256] <- GTS Root R4 [p384]
+  P-256 CA key:       WE1 (Google Trust Services), SPKI sha256 908769e8d34477cc...
+  all 2 paths Chrome can build contain a P-256 CA key; from 2027-03-15 Chrome shows a full-page warning.
+  this server also holds a chain without P-256 CAs: discord.com [rsa2048] <- WR1 [rsa2048] <- GTS Root R1 [rsa4096]
+  fix: stop serving the ECDSA certificate (Chrome prefers it), or reissue it from a non-P-256 intermediate.
+wikipedia.org:443                SAFE
+  path Chrome builds: *.wikipedia.org [p256] <- YE2 [p384] <- Root YE [p384] <- ISRG Root X2 [p384]
+```
 
 ## What it found
 
-{RESULTS_TABLE}
+| Outcome | Sites | Share |
+|---|---:|---:|
+| Tranco top domains scanned | 100,000 | |
+| No TLS on 443 from here (dns 12,341, timeout 2,648, tls 673, refused 622, reset 331, unreachable 96, other 2) | 16,713 | 16.7% |
+| Already untrusted today (name mismatch 1,559, leaf expired 606, no path 81) | 2,246 | 2.2% |
+| **Valid chain to the Chrome Root Store today** (the denominator) | **81,041** | |
+| **Every path runs through a P-256 CA key (affected)** | **24,071** | **29.7%** |
+| ... of which served from Cloudflare IPs | 21,709 | 90.2% of affected |
+| ... of which the server also holds a non-P-256 chain | 15,106 | 62.8% of affected |
+| Lower bound (no alternative even among CCADB intermediates) | 24,071 | 29.7% |
+| Upper bound (at least one path through P-256) | 24,071 | 29.7% |
+
+| Tranco rank | Valid | Affected | Share |
+|---|---:|---:|---:|
+| Top 1,000 | 741 | 148 | 20.0% |
+| 1,001 to 10,000 | 7,083 | 1,846 | 26.1% |
+| 10,001 to 100,000 | 73,217 | 22,077 | 30.2% |
+
+| P-256 CA key (nearest the leaf) | Organization | Affected sites | Share of affected | Server has a non-P-256 chain |
+|---|---|---:|---:|---:|
+| WE1 | Google Trust Services | 23,113 | 96.0% | 14,630 |
+| WE2 | Google Trust Services | 353 | 1.5% | 320 |
+| ZeroSSL ECC DV SSL CA 2 | ZeroSSL GmbH | 191 | 0.8% | 20 |
+| Cloudflare TLS Issuing ECC CA 3 | SSL Corporation | 90 | 0.4% | 86 |
+| Sectigo Public Server Authentication CA DV E36 | Sectigo Limited | 73 | 0.3% | 4 |
+| Sectigo Public Server Authentication CA OV E36 | Sectigo Limited | 73 | 0.3% | 10 |
+| Amazon ECDSA 256 M04 | Amazon | 50 | 0.2% | 3 |
+| Amazon ECDSA 256 M01 | Amazon | 41 | 0.2% | 3 |
+| 25 more CA keys | | 87 | 0.4% | 30 |
+
+Key exchange: 66.1% of valid handshakes negotiated the hybrid X25519MLKEM768 when it was offered first; the other 33.9% used classical ECDH only.
+
+What the numbers say:
+
+- **It is mostly one intermediate.** WE1 is the Google Trust Services ECDSA intermediate, and in
+  this census it is what Cloudflare's edge serves to Chrome: 23,113 affected sites hang off
+  it, most of them on Cloudflare IPs. If the sites that get certificates from WE1 were moved to a
+  non-P-256 issuer (GTS also runs RSA intermediates WR1 to WR4), 96.0% of the
+  problem would go away without any site operator doing anything.
+- **The bounds coincide.** No affected site has an alternative path, not in what it serves, not via
+  AIA, and not among every intermediate disclosed to CCADB. WE1 is cross-signed once, by GlobalSign
+  Root R4, which is itself a P-256 root, so the cross-sign does not help.
+- **The long tail is worse than the head.** 20.0% of the top 1,000 are affected, against 30.2% of
+  ranks 10,001 to 100,000. My guess is that big sites more often choose their own CA, while small ones take the CDN
+  default.
+- **Most of them already have a way out, and Chrome will not take it.** 62.8% of affected
+  servers also hold an RSA chain. Chrome lists `ecdsa_secp256r1_sha256` first, so they serve it the
+  ECDSA one. An interstitial is shown, not a fallback.
 
 ## Quickstart
 
@@ -68,7 +132,7 @@ in the Chrome Root Store. So the question is about the set of paths:
   plus AIA-fetched issuers to the Chrome Root Store contains a CA certificate with a P-256 key.
 - **upper bound**: at least one such path contains one.
 - **lower bound**: every path contains one even when the builder may also use all
-  {CCADB} intermediates disclosed to CCADB, i.e. no alternative exists anywhere in the WebPKI.
+  2,471 intermediates disclosed to CCADB, i.e. no alternative exists anywhere in the WebPKI.
 
 These three nest by construction (lower ⊆ affected ⊆ upper), and a randomized test checks that.
 
@@ -97,8 +161,8 @@ Details that change the answer:
   only ever adds paths.
 - **An independent validator agrees.** pyca/cryptography's Rust path builder
   (`PolicyBuilder.build_server_verifier`) gets the same roots and intermediates for a random 1,000
-  of the valid sites. With the full store it finds a path for {VAL_A}. With every P-256 key removed,
-  "no path left" matches curvefall's "affected" on {VAL_B}
+  of the valid sites. With the full store it finds a path for 1,000 of 1,000. With every P-256 key removed,
+  "no path left" matches curvefall's "affected" on 1,000 of 1,000 (302 affected, 698 not)
   ([experiments/validation.json](experiments/validation.json)).
 - **The probe sees what Chrome sees.** For a random 100 sites (60 affected, 40 not), a real
   headless Chrome loaded the page and reported the leaf it received via DevTools. It matched the

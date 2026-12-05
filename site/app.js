@@ -114,11 +114,15 @@ async function main() {
     tipHtml: `<b>${esc(i.cn)}</b><br>key: ${i.kind}${i.kind === "p256" ? " (affected)" : ""}<br>${fmt(i.sites)} sites`,
   })), { labelW: 380 });
 
+  // Only "hybrid ML-KEM or not" is reported: the classical split depends on key-share details.
   const gtotal = Object.values(s.groups).reduce((a, b) => a + b, 0);
-  hbars($("#groups"), Object.entries(s.groups).slice(0, 6).map(([g, n]) => ({
-    label: g, value: n, text: `${pct(n, gtotal)}%`, color: g.includes("MLKEM") ? "var(--accent)" : "var(--safe)",
-    tipHtml: `<b>${g}</b><br>${fmt(n)} of ${fmt(gtotal)} handshakes`,
-  })), { labelW: 200 });
+  const pq = Object.entries(s.groups).filter(([g]) => g.includes("MLKEM")).reduce((a, [, n]) => a + n, 0);
+  hbars($("#groups"), [
+    { label: "Hybrid ML-KEM (post-quantum)", value: pq, text: `${pct(pq, gtotal)}%`, color: "var(--accent)",
+      tipHtml: `<b>X25519MLKEM768</b><br>${fmt(pq)} of ${fmt(gtotal)} handshakes` },
+    { label: "Classical ECDH only", value: gtotal - pq, text: `${pct(gtotal - pq, gtotal)}%`, color: "var(--safe)",
+      tipHtml: `X25519, P-256 or P-384<br>${fmt(gtotal - pq)} of ${fmt(gtotal)} handshakes` },
+  ], { labelW: 240 });
 
   try {
     const hist = await getJSON("data/history.json");

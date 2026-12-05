@@ -74,7 +74,15 @@ def chrome_context(strict: bool = True) -> tuple[ssl.SSLContext, list[str]]:
         if "X25519MLKEM768" not in groups:
             notes.append("no-mlkem")
     if hasattr(ctx, "set_groups"):
-        ctx.set_groups(":".join(groups))
+        # Chrome sends key shares for both X25519MLKEM768 and X25519. OpenSSL only sends
+        # one unless the group is starred; without the second share, servers lacking
+        # ML-KEM answer with a HelloRetryRequest for their own favourite (often P-256).
+        starred = ":".join(("*" + g) if g in ("X25519MLKEM768", "X25519") else g for g in groups)
+        try:
+            ctx.set_groups(starred)
+        except ssl.SSLError:
+            ctx.set_groups(":".join(groups))
+            notes.append("single-keyshare")
     else:
         notes.append("groups:default")
     return ctx, notes
