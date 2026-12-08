@@ -82,5 +82,47 @@
     "sites": 6
    }
   ]
+ },
+ {
+  "date": "2026-12-08",
+  "valid": 8077,
+  "x": 1918,
+  "upper": 1918,
+  "lower": 1918,
+  "domains": 10000,
+  "top": [
+   {
+    "cn": "WE1",
+    "sites": 1800
+   },
+   {
+    "cn": "WE2",
+    "sites": 46
+   },
+   {
+    "cn": "Sectigo Public Server Authentication CA OV E36",
+    "sites": 15
+   },
+   {
+    "cn": "Cloudflare TLS Issuing ECC CA 3",
+    "sites": 12
+   },
+   {
+    "cn": "Sectigo Public Server Authentication CA DV E36",
+    "sites": 11
+   },
+   {
+    "cn": "ZeroSSL ECC DV SSL CA 2",
+    "sites": 8
+   },
+   {
+    "cn": "Amazon ECDSA 256 M01",
+    "sites": 7
+   },
+   {
+    "cn": "Amazon ECDSA 256 M04",
+    "sites": 6
+   }
+  ]
  }
 ]
