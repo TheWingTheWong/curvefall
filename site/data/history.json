@@ -379,15 +379,15 @@
  },
  {
   "date": "2026-12-16",
-  "valid": 8080,
-  "x": 1857,
-  "upper": 1857,
-  "lower": 1857,
+  "valid": 8075,
+  "x": 1858,
+  "upper": 1858,
+  "lower": 1858,
   "domains": 10000,
   "top": [
    {
     "cn": "WE1",
-    "sites": 1791
+    "sites": 1792
    },
    {
     "cn": "Sectigo Public Server Authentication CA OV E36",
